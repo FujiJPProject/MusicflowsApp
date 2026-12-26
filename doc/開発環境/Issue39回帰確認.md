@@ -2,8 +2,11 @@
 
 実行結果欄は検証担当者が記録する。未実施を合格扱いにしない。
 
+今回の人間側確認は [Issue #39のコメント](https://github.com/FujiJPProject/MusicflowsDocument/issues/39) に従い、クローン直後相当の状態から行う。旧環境からの引継ぎは対象外。一括setup.shと工程別構築はどちらか一方を選択し、工程別で実施した場合はsetup.sh自体の一括実行成功とは区別して記録する。下記の過去のAI側検証記録は当時の対象ソースと結果を保持する。
+
 | 順番 | 確認 | 合格条件 | 結果 |
 |---|---|---|---|
+| 0 | 初期化・新規状態確認（必要時） | 対象コンテナ・Volume・専用イメージ・.docker-cache削除、state_kind=new | 未記録 |
 | 1 | git diff --check main...HEAD | 空白・競合問題なし | 未実施 |
 | 2 | scripts/local/*.sh を1ファイルずつ bash -n | 13ファイル構文正常 | 13/13 合格（下記記録） |
 | 3 | TEST_DB_PASSWORD設定後 docker compose --profile tools --profile worker-local config --quiet | 終了0 | 未実施 |
@@ -11,8 +14,8 @@
 | 5 | build.sh backend / lambda | Gradleテスト・ZIP・依存分離成功 | 未実施 |
 | 6 | build.sh terraform | Init/Validate成功 | 未実施 |
 | 7 | Terraform plan/apply/check | 想定差分のみ、再Plan 0 | 未実施 |
-| 8 | setup.sh（空の隔離環境） | 人間承認、完全構築 | 未実施 |
-| 9 | 既存環境引継ぎ | State/Volume・DB/S3保持 | 未実施 |
+| 8 | 初回構築（工程別またはsetup.sh） | 人間承認、完全構築。実施方式を記録する | 未実施 |
+| 9 | 旧環境引継ぎ | 今回の確認対象外（必要性と検証は別途判断） | 対象外・未実施 |
 | 10 | check.sh・全画面 | Vite/CloudFront・API応答 | 未実施 |
 | 11 | 診断フラグ true/false | 3診断画面有効/無効、API有効/403、health 200 | 未実施 |
 | 12 | 未認証/不正JWT/他所有者 | 401/拒否、Local auth/me 500なし | 未実施 |
