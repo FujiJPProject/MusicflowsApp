@@ -152,12 +152,12 @@ set_var() {
   [[ -f "$TFVARS" ]] || return 1
   tmp="$(mktemp "$TFDIR/.tfvars.XXXXXX")"
   if ! awk -v k="$key" -v v="$value" '
-    $0 ~ "^[[:space:]]*" k "[[:space:]]*=" {n++; if(n==1) print k " = " v; next}
+    $0 ~ "^[[:space:]]*" k "[[:space:]]*=" {n++; if(n==1) {print substr($0, 1, index($0, "=")) " " v} next}
     {print}
     END {if(n==0) print k " = " v; if(n>1) exit 1}
   ' "$TFVARS" > "$tmp"; then rm -f "$tmp"; return 1; fi
 
-  # 検証済みの一時ファイルでtfvarsを置き換え、変更前のPlanが誤って適用されないよう削除する。
+  # 既存キーの代入位置を維持し、検証済みの一時ファイルでtfvarsを置き換えて変更前のPlanを無効化する。
   mv "$tmp" "$TFVARS"
   rm -f "$TFDIR/runtime.tfplan"
 }

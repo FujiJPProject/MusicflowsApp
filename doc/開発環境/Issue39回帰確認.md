@@ -12,7 +12,7 @@
 | 3 | TEST_DB_PASSWORD設定後 docker compose --profile tools --profile worker-local config --quiet | 終了0 | 未実施 |
 | 4 | build.sh frontend | Lint/TS/Vite成功 | 未実施 |
 | 5 | build.sh backend / lambda | Gradleテスト・ZIP・依存分離成功 | 未実施 |
-| 6 | build.sh terraform | Init/Validate成功 | 未実施 |
+| 6 | build.sh terraform / terraform.sh fmt-check | 整形・同期・書式検査0、Init/Validate成功 | 未実施 |
 | 7 | Terraform plan/apply/check | 想定差分のみ、再Plan 0 | 未実施 |
 | 8 | 初回構築（工程別またはsetup.sh） | 人間承認、完全構築。実施方式を記録する | 未実施 |
 | 9 | 旧環境引継ぎ | 今回の確認対象外（必要性と検証は別途判断） | 対象外・未実施 |

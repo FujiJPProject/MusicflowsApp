@@ -31,11 +31,10 @@ set_var worker_execution_mode '"lambda"'
 run_local terraform sync
 start_infra
 
-# API/WorkerのLambda ZIPとFrontend配信成果物をビルドし、Terraformを初期化・検証する。
+# API/WorkerのLambda ZIP・Frontendをビルドし、Terraform定義の整形・同期・検査・初期化・検証を行う。
 run_local build lambda
 run_local build frontend
-run_local terraform init
-run_local terraform validate
+run_local build terraform
 
 # 初回Bootstrapを許可し、Lambda ZIPの格納先など、全体構築前に必要なS3・SQS・DB Secret等を作成する。
 export MUSICFLOWS_NEW_SETUP=yes

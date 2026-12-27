@@ -41,10 +41,11 @@ case "${1:-}" in
     (cd "$ROOT/backend/build/distributions" && sha256sum musicflows-api-lambda.zip musicflows-worker-lambda.zip) > "$CACHE/lambda-build.ok"
     ;;
 
-  # Terraform：専用イメージの取得、定義ファイルの同期、初期化・設定の妥当性検証を実行する。
+  # Terraform：専用イメージ取得後、ソース・tfvarsの整形、同期、書式検査、初期化・定義検証を実行する。
   terraform)
     dc --profile tools pull terraform
-    run_local terraform sync
+    run_local terraform fmt
+    run_local terraform fmt-check
     run_local terraform init
     run_local terraform validate
     ;;
