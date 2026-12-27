@@ -2,13 +2,13 @@
 name: music-app-terraform-test
 services:
   postgres:
-    image: postgres:16
+    image: postgres:18.7
     environment:
       POSTGRES_DB: music_app
       POSTGRES_USER: app_user
       POSTGRES_PASSWORD: ${TEST_DB_PASSWORD:?Set TEST_DB_PASSWORD}
     volumes:
-      - terraform_test_postgres_data:/var/lib/postgresql/data
+      - terraform_test_postgres_data:/var/lib/postgresql
       - ./db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U app_user -d music_app"]

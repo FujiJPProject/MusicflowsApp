@@ -5,7 +5,7 @@ module "job_messaging" {
   job_queue_name   = var.job_queue_name
   dlq_name         = var.dlq_name
 
-  max_receive_count          = 5
+  max_receive_count           = 5
   enable_redrive_allow_policy = false
 }
 
@@ -35,28 +35,28 @@ output "dlq_arn" {
 
 # Opt-in so the Issue #35 S3/SQS-only flow remains available.
 module "runtime" {
-  count = var.enable_runtime_infrastructure ? 1 : 0
-  source = "../modules/runtime-infrastructure"
-  project_name = "music-app"
-  environment = "local"
-  aws_region = var.aws_region
+  count            = var.enable_runtime_infrastructure ? 1 : 0
+  source           = "../modules/runtime-infrastructure"
+  project_name     = "music-app"
+  environment      = "local"
+  aws_region       = var.aws_region
   file_bucket_name = module.job_messaging.file_bucket_name
-  job_queue_name = module.job_messaging.job_queue_name
-  job_queue_arn = module.job_messaging.job_queue_arn
-  api_role_arn = aws_iam_role.api[0].arn
-  worker_role_arn = aws_iam_role.worker[0].arn
-  frontend_origin = var.frontend_origin
+  job_queue_name   = module.job_messaging.job_queue_name
+  job_queue_arn    = module.job_messaging.job_queue_arn
+  api_role_arn     = aws_iam_role.api[0].arn
+  worker_role_arn  = aws_iam_role.worker[0].arn
+  frontend_origin  = var.frontend_origin
   frontend_allowed_origins = var.enable_frontend_delivery ? join(",", [
     var.frontend_origin,
     "http://${lower(module.frontend_delivery[0].distribution_id)}.cloudfront.localhost.floci.io:${var.floci_viewer_port}"
   ]) : var.frontend_origin
-  test_apis_enabled = var.test_apis_enabled
+  test_apis_enabled     = var.test_apis_enabled
   worker_execution_mode = var.worker_execution_mode
-  enable_snapstart = var.enable_snapstart
-  api_zip_hash = var.api_zip_hash
-  worker_zip_hash = var.worker_zip_hash
-  floci_internal_url = var.floci_endpoint_url
-  floci_host_url = var.floci_host_url
+  enable_snapstart      = var.enable_snapstart
+  api_zip_hash          = var.api_zip_hash
+  worker_zip_hash       = var.worker_zip_hash
+  floci_internal_url    = var.floci_endpoint_url
+  floci_host_url        = var.floci_host_url
   depends_on = [
     aws_iam_role_policy.api_jobs,
     aws_iam_role_policy.worker_jobs,
